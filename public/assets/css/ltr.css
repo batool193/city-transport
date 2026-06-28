@@ -1,0 +1,2 @@
+/* LTR specific - mostly default Bootstrap behavior */
+body.ltr-body { font-family: 'Segoe UI', Arial, sans-serif; }

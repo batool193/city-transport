@@ -1,0 +1,9 @@
+/* RTL specific adjustments */
+[dir="rtl"] .dropdown-menu { right: 0; left: auto; }
+[dir="rtl"] .navbar-brand { margin-right: 0; margin-left: 1rem; }
+[dir="rtl"] .border-start { border-left: 0 !important; border-right: var(--bs-border-width) solid var(--bs-border-color) !important; }
+[dir="rtl"] .border-end   { border-right: 0 !important; border-left: var(--bs-border-width) solid var(--bs-border-color) !important; }
+[dir="rtl"] .text-start   { text-align: right !important; }
+[dir="rtl"] .text-end     { text-align: left !important; }
+[dir="rtl"] .feedback-card { border-left: none; border-right: 4px solid var(--primary); }
+[dir="rtl"] .arrival-row.arrival-now { border-right: 4px solid #2E7D32; border-left: none; }

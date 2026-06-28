@@ -1,0 +1,455 @@
+/* ============================================================
+   QR Station Page - Dedicated CSS
+   صفحة محطة QR - CSS مخصص مستوحى من تطبيقات النقل التركية
+   ============================================================ */
+
+:root {
+    --qr-primary:     #1565C0;
+    --qr-header-bg:   linear-gradient(135deg, #0D47A1 0%, #1565C0 60%, #1976D2 100%);
+    --qr-text:        #1A1A2E;
+    --qr-bg:          #F5F6FA;
+    --qr-border:      #E8EAED;
+    --qr-row-hover:   #EEF2FF;
+    --qr-now-bg:      #E8F5E9;
+    --qr-now-color:   #1B5E20;
+    --qr-delay-bg:    #FFF3E0;
+    --qr-delay-color: #E65100;
+    --qr-cancel-bg:   #FFEBEE;
+    --qr-cancel-color:#B71C1C;
+}
+
+/* Reset */
+* { box-sizing: border-box; }
+
+body.qr-body {
+    font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+    background: var(--qr-bg);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    direction: rtl;
+    color: var(--qr-text);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Header - الرأس الأزرق ===== */
+.qr-header {
+    background: var(--qr-header-bg);
+    color: #fff;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(13,71,161,0.4);
+}
+
+.qr-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+}
+
+.qr-station-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.qr-station-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.25);
+}
+
+.qr-station-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.qr-station-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+    flex-wrap: wrap;
+}
+
+.qr-station-code {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.5px;
+}
+
+.qr-badge-hub {
+    background: rgba(249,168,37,0.25);
+    color: #FFE082;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 1px solid rgba(249,168,37,0.4);
+}
+
+/* التاريخ والوقت */
+.qr-datetime {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.qr-date {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+.qr-time {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: 'Cairo', monospace;
+    letter-spacing: 1px;
+}
+
+/* شريط التنبيه */
+.qr-alert-strip {
+    background: rgba(0,0,0,0.25);
+    padding: 0.5rem 1.25rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ===== حاوية الباصات القادمة ===== */
+.qr-arrivals-container {
+    padding: 0;
+    background: #fff;
+    margin: 0;
+}
+
+/* عنوان القسم */
+.qr-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    background: #fff;
+    border-bottom: 2px solid var(--qr-border);
+    font-weight: 700;
+    font-size: 0.95rem;
+    gap: 0.75rem;
+    position: sticky;
+    top: 0;
+}
+
+.qr-refresh-badge {
+    font-size: 0.72rem;
+    color: #777;
+    font-weight: 400;
+    background: #F5F5F5;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.qr-counter {
+    flex-shrink: 0;
+}
+
+.qr-counter-circle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--qr-primary);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: 1s linear;
+}
+
+/* رأس الجدول */
+.arrival-header {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #F8F9FA;
+    border-bottom: 1px solid var(--qr-border);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* صف الوصول */
+.arrival-row {
+    display: flex;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--qr-border);
+    transition: background 0.2s ease;
+    gap: 0.75rem;
+    cursor: default;
+    min-height: 70px;
+}
+
+.arrival-row:hover { background: var(--qr-row-hover); }
+.arrival-row:last-child { border-bottom: none; }
+
+/* صف "الآن" يتوهج */
+.arrival-row.arrival-now {
+    background: var(--qr-now-bg);
+    border-right: 4px solid #2E7D32;
+    animation: glowNow 2s infinite;
+}
+
+@keyframes glowNow {
+    0%,100% { box-shadow: inset 0 0 0 0 rgba(46,125,50,0); }
+    50%      { box-shadow: inset 4px 0 0 0 rgba(46,125,50,0.3); }
+}
+
+.arrival-row.arrival-cancelled {
+    opacity: 0.55;
+    background: #FAFAFA;
+}
+
+/* الأعمدة */
+.col-route-code { min-width: 80px; flex-shrink: 0; }
+.col-route-name { flex: 1; min-width: 0; }
+.col-eta        { min-width: 90px; flex-shrink: 0; text-align: center; }
+
+/* شارة كود الخط */
+.route-code-badge {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    padding: 0.35rem 0.6rem;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    min-width: 58px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* مستوى الازدحام */
+.congestion-indicator {
+    font-size: 0.65rem;
+    font-weight: 600;
+    margin-top: 4px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 1px 4px;
+}
+.congestion-crowded  { background: #FFF3E0; color: #E65100; }
+.congestion-very     { background: #FFEBEE; color: #B71C1C; }
+.congestion-empty    { background: #E8F5E9; color: #2E7D32; }
+
+/* اسم المسار */
+.route-name-primary {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--qr-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.route-destination { margin-top: 2px; }
+.vehicle-id        { margin-top: 2px; }
+
+/* شارة ETA */
+.eta-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.75rem;
+    border-radius: 12px;
+    font-weight: 700;
+    min-width: 80px;
+    font-size: 0.85rem;
+    gap: 2px;
+}
+
+.eta-normal {
+    background: #1565C0;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(21,101,192,0.3);
+}
+
+.eta-now {
+    background: #2E7D32;
+    color: #fff;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 2px 8px rgba(46,125,50,0.3);
+}
+
+.eta-delayed {
+    background: var(--qr-delay-bg);
+    color: var(--qr-delay-color);
+    border: 1px solid #FFCC80;
+}
+
+.eta-cancelled {
+    background: var(--qr-cancel-bg);
+    color: var(--qr-cancel-color);
+}
+
+.eta-minutes {
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1;
+}
+.eta-unit {
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 3px;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.03); opacity: 0.9; }
+}
+
+/* ===== حالة فارغة ===== */
+.qr-empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+/* ===== مرافق المحطة ===== */
+.qr-facilities {
+    background: #fff;
+    border-top: 1px solid var(--qr-border);
+    padding: 0.85rem 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.qr-facilities-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 0.6rem;
+}
+
+.qr-facilities-list {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.facility-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #F8F9FA;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #555;
+}
+
+/* ===== أزرار الإجراءات ===== */
+.qr-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: var(--qr-bg);
+    border-top: 1px solid var(--qr-border);
+    flex-wrap: wrap;
+}
+
+.qr-action-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 0.6rem 0.5rem;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.qr-btn-report {
+    background: #FFEBEE;
+    color: #C62828;
+    border-color: #FFCDD2;
+}
+.qr-btn-report:hover  { background: #C62828; color: #fff; }
+
+.qr-btn-feedback {
+    background: #FFFDE7;
+    color: #F57F17;
+    border-color: #FFF9C4;
+}
+.qr-btn-feedback:hover { background: #F57F17; color: #fff; }
+
+.qr-btn-info {
+    background: #E3F2FD;
+    color: #1565C0;
+    border-color: #BBDEFB;
+}
+.qr-btn-info:hover     { background: #1565C0; color: #fff; }
+
+/* ===== ذيل الصفحة ===== */
+.qr-footer {
+    background: var(--qr-primary);
+    color: rgba(255,255,255,0.8);
+    padding: 0.6rem 1rem;
+}
+
+.qr-footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.qr-footer-version {
+    background: rgba(255,255,255,0.15);
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.65rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 390px) {
+    .qr-station-name { font-size: 1.1rem; }
+    .qr-time { font-size: 1.3rem; }
+    .route-code-badge { font-size: 0.9rem; min-width: 50px; }
+    .arrival-row { padding: 0.7rem 0.75rem; }
+    .qr-action-btn { font-size: 0.72rem; padding: 0.5rem 0.4rem; }
+}
+
+@media (min-width: 768px) {
+    .qr-body { max-width: 480px; margin: 0 auto; }
+    .qr-header { border-radius: 0; }
+}
